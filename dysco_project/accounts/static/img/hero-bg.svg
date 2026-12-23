@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e1250"/>
+      <stop offset="0.45" stop-color="#4b2fa8"/>
+      <stop offset="1" stop-color="#2a6fd6"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe66d" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#ffe66d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blob1" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#b79bff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#b79bff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bridge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+
+  <!-- soft glowing shapes -->
+  <circle cx="1280" cy="210" r="260" fill="url(#sun)" opacity="0.55"/>
+  <circle cx="260" cy="700" r="340" fill="url(#blob1)"/>
+  <circle cx="820" cy="120" r="220" fill="url(#blob1)" opacity="0.6"/>
+
+  <!-- stars -->
+  <g fill="#ffffff">
+    <circle cx="120" cy="140" r="2.5" opacity="0.9"/><circle cx="310" cy="80" r="1.8" opacity="0.7"/>
+    <circle cx="470" cy="210" r="2.2" opacity="0.8"/><circle cx="640" cy="90" r="1.6" opacity="0.6"/>
+    <circle cx="980" cy="170" r="2.4" opacity="0.85"/><circle cx="1130" cy="70" r="1.7" opacity="0.7"/>
+    <circle cx="1450" cy="120" r="2.6" opacity="0.9"/><circle cx="1530" cy="300" r="1.8" opacity="0.6"/>
+    <circle cx="90" cy="380" r="1.9" opacity="0.6"/><circle cx="1010" cy="330" r="1.5" opacity="0.5"/>
+    <circle cx="560" cy="360" r="1.7" opacity="0.55"/><circle cx="1380" cy="470" r="2" opacity="0.6"/>
+  </g>
+
+  <!-- the "bridge": an arch of light with posts -->
+  <path d="M -40 760 Q 800 330 1640 760" fill="none" stroke="url(#bridge)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M -40 800 Q 800 390 1640 800" fill="none" stroke="url(#bridge)" stroke-width="2.5" opacity="0.6"/>
+  <g stroke="#ffffff" stroke-opacity="0.28" stroke-width="2">
+    <line x1="200" y1="665" x2="200" y2="900"/><line x1="400" y1="573" x2="400" y2="900"/>
+    <line x1="600" y1="510" x2="600" y2="900"/><line x1="800" y1="490" x2="800" y2="900"/>
+    <line x1="1000" y1="510" x2="1000" y2="900"/><line x1="1200" y1="573" x2="1200" y2="900"/>
+    <line x1="1400" y1="665" x2="1400" y2="900"/>
+  </g>
+
+  <!-- gentle hills -->
+  <path d="M0 820 Q 300 740 600 810 T 1200 800 T 1600 790 L1600 900 L0 900 Z" fill="#150c3a" opacity="0.55"/>
+  <path d="M0 870 Q 400 810 800 860 T 1600 850 L1600 900 L0 900 Z" fill="#0e0828" opacity="0.7"/>
+</svg>

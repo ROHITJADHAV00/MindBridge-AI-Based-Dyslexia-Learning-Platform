@@ -1,0 +1,29 @@
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap');
+
+/* Dyslexia-friendly mode: wider spacing, easy font, soft colours */
+body.dyslexia-mode,
+body.dyslexia-mode .form-control,
+body.dyslexia-mode .form-select,
+body.dyslexia-mode .btn {
+    font-family: 'OpenDyslexic', 'Lexend', 'Comic Sans MS', Verdana, sans-serif !important;
+    letter-spacing: 0.04em;
+    word-spacing: 0.14em;
+}
+body.dyslexia-mode { line-height: 1.85; font-size: 1.06rem; text-align: left; }
+body.dyslexia-mode p, body.dyslexia-mode li { max-width: 72ch; }
+
+body.dyslexia-mode.theme-cream { background: #faf3dc !important; color: #2b2b2b; }
+body.dyslexia-mode.theme-blue { background: #e4f0fa !important; color: #1f2d3a; }
+body.dyslexia-mode.theme-professional { background: #f4f1fb !important; color: #2b2b2b; }
+
+body.dyslexia-mode.theme-cream .card,
+body.dyslexia-mode.theme-cream .table { background-color: #fffaf0; color: #2b2b2b; }
+body.dyslexia-mode.theme-blue .card,
+body.dyslexia-mode.theme-blue .table { background-color: #f4faff; color: #1f2d3a; }
+body.dyslexia-mode.theme-professional .card { background-color: #ffffff; }
+
+body.dyslexia-mode .text-muted { color: #555 !important; }
+body.dyslexia-mode a:not(.btn):not(.nav-link):not(.dropdown-item) { text-decoration: underline; }
+body.dyslexia-mode :focus-visible { outline: 3px solid #6546c7; outline-offset: 2px; }
+
+.dys-toggle-btn.active { background: rgba(255, 255, 255, 0.25); border-radius: 8px; }

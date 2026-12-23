@@ -1,0 +1,76 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Flashcard - MindBridge</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+    {% include 'navbar.html' %}
+
+
+<div class="container mt-5">
+
+    <div class="card shadow mx-auto" style="max-width:650px;">
+
+        <div class="card-header bg-primary text-white">
+            <h4>Add New Flashcard</h4>
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Flashcard Name</label>
+                    <input type="text"
+                           name="name"
+                           class="form-control"
+                           placeholder="Enter Flashcard Name"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea name="description"
+                              class="form-control"
+                              rows="5"
+                              placeholder="Enter Description"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Image URL</label>
+                    <input type="url"
+                           name="image_url"
+                           class="form-control"
+                           placeholder="https://example.com/image.jpg"
+                           required>
+                                    <div class="mt-2 d-flex align-items-center gap-2">
+                        <button type="button" id="findImageBtn" class="btn btn-outline-primary btn-sm">
+                            Find image automatically
+                        </button>
+                        <span id="imageMsg" class="small text-muted"></span>
+                    </div>
+                    <img id="imagePreview" class="img-thumbnail mt-2 d-none" style="max-height:150px;" alt="Preview">
+                </div>
+
+                <button type="submit" class="btn btn-success">Save Flashcard</button>
+
+                <a href="{% url 'flashcards_list' %}" class="btn btn-secondary">
+                    Back
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<script src="{% static 'js/flashcards_image_finder.js' %}"></script>
+</body>
+</html>

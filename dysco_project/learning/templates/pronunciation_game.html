@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Pronunciation Game - MindBridge{% endblock %}
+
+{% block content %}
+<div class="card shadow mx-auto" style="max-width:720px;">
+
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0"><i class="fa-solid fa-microphone"></i> Pronunciation Game</h4>
+    </div>
+
+    <div class="card-body">
+
+        <!-- Setup -->
+        <div id="setupBox">
+            <p class="text-muted">
+                Enter a word or sentence. Listen to it, then record yourself saying it.
+                AI turns your voice into text and compares it with the original.
+            </p>
+            <textarea id="gameText" class="form-control mb-3" rows="2" maxlength="150"
+                      placeholder="Enter a word, sentence, or phrase to practice..."></textarea>
+            <select id="voiceSelect" class="form-select mb-3"></select>
+            <button id="startBtn" class="btn btn-success">Start Game</button>
+        </div>
+
+        <!-- Playing -->
+        <div id="playBox" class="d-none">
+            <div class="p-3 bg-white border rounded mb-3 fs-5" id="targetText"></div>
+
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <button id="listenBtn" class="btn btn-primary">Listen</button>
+                <button id="recBtn" class="btn btn-danger">Start Recording</button>
+                <button id="finishBtn" class="btn btn-outline-secondary">Finish Game</button>
+            </div>
+
+            <div id="statusLine" class="small text-muted mb-2"></div>
+
+            <div id="heardBox" class="d-none">
+                <div><strong>We heard:</strong> <span id="heardText"></span></div>
+                <div class="mt-1">Match: <strong id="matchPercent"></strong></div>
+            </div>
+            <div id="feedbackBox" class="alert mt-3 d-none"></div>
+            <div class="mt-2">Excellent attempts: <strong id="scoreLabel">0</strong> / <span id="triesLabel">0</span></div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/learning_pronunciation.js' %}"></script>
+{% endblock %}

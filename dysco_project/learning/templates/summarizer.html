@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Summarizer - MindBridge{% endblock %}
+
+{% block content %}
+<div class="card shadow mx-auto" style="max-width:900px;">
+
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0"><i class="fa-solid fa-file-lines"></i> Text Summarizer</h4>
+    </div>
+
+    <div class="card-body">
+
+        <p class="text-muted">
+            Paste a long text and get a short summary ({{ min_chars }} to {{ max_chars }} characters).
+        </p>
+
+        <div class="mb-2">
+            <textarea id="sourceText" class="form-control" rows="9"
+                      maxlength="{{ max_chars }}"
+                      placeholder="Paste or type your text here..."></textarea>
+            <div class="small text-muted text-end"><span id="charCount">0</span> / {{ max_chars }}</div>
+        </div>
+
+        <button id="summarizeBtn" class="btn btn-success">
+            <span id="sumSpinner" class="spinner-border spinner-border-sm d-none" aria-hidden="true"></span>
+            <span id="sumLabel">Summarize</span>
+        </button>
+
+        <div id="resultArea" class="mt-4 d-none">
+            <h5>Summary <span id="sourceBadge" class="badge bg-secondary"></span></h5>
+            <div id="summaryText" class="border rounded p-3 bg-white" style="white-space:pre-wrap;"></div>
+            <div id="summaryWarning" class="small text-warning mt-2"></div>
+
+            <div class="mt-3 d-flex flex-wrap gap-2">
+                <button id="copyBtn" class="btn btn-outline-secondary btn-sm">Copy</button>
+                <button id="speakBtn" class="btn btn-outline-primary btn-sm">Listen</button>
+                <button id="saveNoteBtn" class="btn btn-outline-success btn-sm">Save as Note</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/learning_summarizer.js' %}"></script>
+{% endblock %}

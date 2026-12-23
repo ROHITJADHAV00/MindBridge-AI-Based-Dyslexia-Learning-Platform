@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Note - MindBridge</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+    {% include 'navbar.html' %}
+
+
+<div class="container mt-5">
+
+    <div class="card shadow mx-auto" style="max-width:650px;">
+
+        <div class="card-header bg-primary text-white">
+            <h4>Add New Note</h4>
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Title</label>
+
+                    <input type="text"
+                           name="title"
+                           class="form-control"
+                           placeholder="Enter Note Title"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Content</label>
+
+                    <textarea name="content"
+                              class="form-control"
+                              rows="7"
+                              placeholder="Write Your Note"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Save Note
+                </button>
+
+                <a href="{% url 'notes_list' %}" class="btn btn-secondary">
+                    Back
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+<a href="{% url 'dashboard' %}" class="btn btn-secondary">
+    Back to Dashboard
+</a>
+</body>
+</html>

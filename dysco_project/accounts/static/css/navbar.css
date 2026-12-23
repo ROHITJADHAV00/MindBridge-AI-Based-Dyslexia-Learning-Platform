@@ -1,0 +1,243 @@
+
+/* MAIN NAVBAR */
+
+.dysco-navbar {
+    background: linear-gradient(110deg, #342078, #6546c7, #8b65e8);
+    padding: 15px 0;
+    box-shadow: 0 4px 20px rgba(35, 20, 80, 0.2);
+    transition: all 0.4s ease;
+    z-index: 1000;
+}
+
+/* SCROLL EFFECT */
+
+.dysco-navbar.navbar-scrolled {
+    padding: 8px 0;
+    background: linear-gradient(110deg, #241452, #5033a8);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* BRAND */
+
+.dysco-navbar .navbar-brand {
+    color: white;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1;
+}
+
+.brand-dys {
+    color: #ffe66d;
+}
+
+.dysco-navbar .navbar-brand small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #e4dcff;
+    margin-top: 5px;
+}
+
+/* NAV LINKS */
+
+.dysco-navbar .nav-link {
+    color: white !important;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 13px !important;
+    margin: 0 3px;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+/* ICON */
+
+.dysco-navbar .nav-link i {
+    margin-right: 5px;
+}
+
+/* HOVER */
+
+.dysco-navbar .nav-link:hover {
+    color: #ffe66d !important;
+    background: rgba(255, 255, 255, 0.14);
+    transform: translateY(-3px);
+}
+
+/* ACTIVE LINK */
+
+.dysco-navbar .nav-link.active {
+    color: #ffe66d !important;
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.dysco-navbar .nav-link.active::after {
+    content: "";
+    position: absolute;
+    bottom: 4px;
+    left: 20%;
+    width: 60%;
+    height: 2px;
+    background: #ffe66d;
+    border-radius: 10px;
+}
+
+/* DROPDOWN */
+
+.dysco-navbar .dropdown-menu {
+    border: none;
+    border-radius: 13px;
+    padding: 10px;
+    margin-top: 12px;
+    min-width: 210px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+    animation: dropdownShow 0.25s ease;
+}
+
+@keyframes dropdownShow {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dysco-navbar .dropdown-item {
+    padding: 11px 13px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.25s ease;
+}
+
+.dysco-navbar .dropdown-item i {
+    width: 23px;
+    color: #6546c7;
+}
+
+.dysco-navbar .dropdown-item:hover {
+    background: #eee9ff;
+    color: #6546c7;
+    transform: translateX(5px);
+}
+
+/* MOBILE TOGGLER */
+
+.dysco-navbar .navbar-toggler {
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 7px 10px;
+}
+
+.dysco-navbar .navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(255, 230, 109, 0.3);
+}
+
+/* SCROLL PROGRESS */
+
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 4px;
+    background: #ffe66d;
+    z-index: 2000;
+    transition: width 0.1s linear;
+}
+
+/* BACK TO TOP */
+
+.back-to-top {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6546c7, #8b65e8);
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: all 0.3s ease;
+    z-index: 999;
+    box-shadow: 0 5px 15px rgba(60, 30, 130, 0.3);
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background: #ffe66d;
+    color: #342078;
+    transform: translateY(-5px);
+}
+
+/* RIPPLE EFFECT */
+
+.nav-ripple {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: rgba(255, 230, 109, 0.6);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    animation: rippleEffect 0.6s ease-out;
+    pointer-events: none;
+}
+
+@keyframes rippleEffect {
+    to {
+        transform: translate(-50%, -50%) scale(12);
+        opacity: 0;
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 991px) {
+
+    .dysco-navbar .navbar-nav {
+        padding-top: 15px;
+        align-items: stretch !important;
+    }
+
+    .dysco-navbar .nav-link {
+        margin: 4px 0;
+    }
+
+    .dysco-navbar .dropdown-menu {
+        margin-top: 3px;
+    }
+
+    .dysco-navbar .nav-link.active::after {
+        display: none;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .dysco-navbar .navbar-brand {
+        font-size: 27px;
+    }
+
+    .back-to-top {
+        right: 15px;
+        bottom: 15px;
+    }
+
+}

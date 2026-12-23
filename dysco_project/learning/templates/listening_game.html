@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Listening Game - MindBridge{% endblock %}
+
+{% block content %}
+<div class="card shadow mx-auto" style="max-width:720px;">
+
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0"><i class="fa-solid fa-headphones"></i> Listening &amp; Spelling Game</h4>
+    </div>
+
+    <div class="card-body">
+
+        <!-- Setup -->
+        <div id="setupBox">
+            <p class="text-muted">
+                Enter a word or short sentence (up to 100 characters). You will hear it, then type what you heard.
+                You have 3 tries.
+            </p>
+            <textarea id="gameText" class="form-control mb-3" rows="2" maxlength="100"
+                      placeholder="Enter a word, sentence, or phrase to practice..."></textarea>
+            <select id="voiceSelect" class="form-select mb-3"></select>
+            <button id="startBtn" class="btn btn-success">Start Game</button>
+        </div>
+
+        <!-- Playing -->
+        <div id="playBox" class="d-none">
+            <h5>Listen and type what you hear</h5>
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <button id="playBtn" class="btn btn-primary">Play Audio</button>
+                <button id="pauseBtn" class="btn btn-outline-secondary" disabled>Pause</button>
+                <button id="resumeBtn" class="btn btn-outline-secondary" disabled>Resume</button>
+                <button id="stopBtn" class="btn btn-outline-secondary" disabled>Stop</button>
+            </div>
+
+            <label for="answerInput" class="form-label">Your answer</label>
+            <input id="answerInput" type="text" class="form-control mb-2" autocomplete="off"
+                   placeholder="Type what you heard...">
+
+            <div class="mb-3">Attempts: <strong id="attemptsLabel">0/3</strong></div>
+
+            <button id="checkBtn" class="btn btn-success">Check Answer</button>
+            <button id="quitBtn" class="btn btn-outline-danger">Quit Game</button>
+        </div>
+
+        <div id="resultBox" class="alert mt-3 d-none"></div>
+
+        <div class="mt-3 text-muted">Games won this visit: <strong id="scoreLabel">0</strong></div>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/learning_listening.js' %}"></script>
+{% endblock %}

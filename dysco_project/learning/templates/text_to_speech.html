@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Text to Speech - MindBridge{% endblock %}
+
+{% block content %}
+<div class="card shadow mx-auto" style="max-width:900px;">
+
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0"><i class="fa-solid fa-volume-high"></i> Text to Speech</h4>
+    </div>
+
+    <div class="card-body">
+
+        <p class="text-muted">
+            Type or paste text and listen to it. Press <strong>Make words clickable</strong>,
+            then click any word to hear it, see its meaning and picture, or save it as a flashcard.
+        </p>
+
+        <textarea id="ttsText" class="form-control mb-3" rows="6"
+                  placeholder="Type or paste your text here..."></textarea>
+
+        <div class="row g-3 mb-3">
+            <div class="col-md-8">
+                <label for="voiceSelect" class="form-label">Voice</label>
+                <select id="voiceSelect" class="form-select"></select>
+            </div>
+            <div class="col-md-4">
+                <label for="rateRange" class="form-label">Speed: <span id="rateLabel">1.0</span>x</label>
+                <input type="range" id="rateRange" class="form-range" min="0.5" max="1.5" step="0.1" value="1">
+            </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mb-3">
+            <button id="playBtn" class="btn btn-success">Play</button>
+            <button id="pauseBtn" class="btn btn-primary" disabled>Pause</button>
+            <button id="resumeBtn" class="btn btn-info" disabled>Resume</button>
+            <button id="stopBtn" class="btn btn-danger" disabled>Stop</button>
+            <button id="wordsBtn" class="btn btn-outline-secondary">Make words clickable</button>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mb-3">
+            <button id="shareListening" class="btn btn-outline-primary btn-sm">Use in Listening Game</button>
+            <button id="sharePronunciation" class="btn btn-outline-primary btn-sm">Use in Pronunciation Game</button>
+        </div>
+
+        <div id="wordArea" class="border rounded p-3 bg-white d-none" style="line-height:2.2;"></div>
+
+        <div id="wordPanel" class="card mt-3 d-none">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <h5 id="wordTitle" class="mb-2"></h5>
+                    <button id="wordClose" class="btn-close" aria-label="Close"></button>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 text-center mb-3">
+                        <img id="wordImage" class="img-fluid rounded d-none" alt="" style="max-height:180px;">
+                        <div id="wordImageMsg" class="small text-muted"></div>
+                    </div>
+                    <div class="col-md-8">
+                        <div id="wordMeaning" class="mb-3 text-muted">Loading meaning...</div>
+                        <button id="wordSpeak" class="btn btn-outline-success btn-sm">Hear it</button>
+                        <button id="wordSave" class="btn btn-outline-primary btn-sm" disabled>Save as flashcard</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/learning_tts.js' %}"></script>
+{% endblock %}

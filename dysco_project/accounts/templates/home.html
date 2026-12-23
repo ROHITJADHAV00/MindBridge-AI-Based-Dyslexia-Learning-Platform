@@ -1,0 +1,136 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindBridge - Learn Beyond Limits</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+
+<body>
+
+    {% include 'navbar.html' %}
+
+    <!-- ================= HERO ================= -->
+    <header class="hero" id="hero">
+
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="hero-glow" aria-hidden="true"></div>
+
+        <div class="hero-layer" data-depth="46" style="top:14%; left:8%;"  aria-hidden="true"><span class="float-icon"><i class="fa-solid fa-book-open"></i></span></div>
+        <div class="hero-layer" data-depth="30" style="top:62%; left:6%;"  aria-hidden="true"><span class="float-icon"><i class="fa-solid fa-headphones"></i></span></div>
+        <div class="hero-layer" data-depth="58" style="top:20%; right:10%;" aria-hidden="true"><span class="float-icon"><i class="fa-solid fa-brain"></i></span></div>
+        <div class="hero-layer" data-depth="24" style="top:70%; right:14%;" aria-hidden="true"><span class="float-icon"><i class="fa-solid fa-microphone"></i></span></div>
+        <div class="hero-layer" data-depth="40" style="top:42%; right:4%;"  aria-hidden="true"><span class="float-icon"><i class="fa-solid fa-layer-group"></i></span></div>
+        <div class="hero-layer" data-depth="52" style="top:8%;  left:44%;"  aria-hidden="true"><span class="float-icon"><i class="fa-solid fa-lightbulb"></i></span></div>
+
+        <div class="container hero-content">
+            <span class="hero-badge">Made for dyslexic learners</span>
+            <h1 class="hero-title"><span class="accent">Mind</span>Bridge</h1>
+            <div class="hero-tagline">Learn Beyond Limits</div>
+            <p class="hero-sub">
+                A friendly space to read, listen, speak and practise. Turn your own notes into quizzes,
+                hear any text aloud, play learning games and watch your progress grow.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3">
+                {% if user.is_authenticated %}
+                <a href="{% url 'dashboard' %}" class="btn btn-hero btn-hero-main">Go to Dashboard</a>
+                <a href="{% url 'generate_quiz' %}" class="btn btn-hero btn-hero-alt">Make an AI Quiz</a>
+                {% else %}
+                <a href="{% url 'register' %}" class="btn btn-hero btn-hero-main">Get Started</a>
+                <a href="{% url 'login' %}" class="btn btn-hero btn-hero-alt">Login</a>
+                {% endif %}
+                <a href="#about" class="btn btn-hero btn-hero-alt">About</a>
+            </div>
+        </div>
+
+        <a href="#features" class="scroll-hint" aria-label="Scroll down"><i class="fa-solid fa-chevron-down"></i></a>
+    </header>
+
+    <!-- ================= FEATURES ================= -->
+    <section class="home-section" id="features">
+        <div class="container">
+            <div class="text-center reveal">
+                <h2 class="section-title">Everything you need to learn</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="row g-4">
+                {% for f in features %}
+                <div class="col-sm-6 col-lg-3 reveal">
+                    <a class="feature-card" href="{{ f.href }}">
+                        <div class="feature-icon"><i class="fa-solid {{ f.icon }}"></i></div>
+                        <h5 class="fw-bold">{{ f.title }}</h5>
+                        <p class="text-muted mb-0">{{ f.text }}</p>
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="home-section about-section" id="about">
+        <div class="container">
+
+            <div class="row align-items-center g-5 mb-5">
+                <div class="col-lg-6 reveal">
+                    <h2 class="section-title">About MindBridge</h2>
+                    <div class="section-line"></div>
+                    <p class="fs-5">
+                        MindBridge is a learning platform built to make studying easier for people with dyslexia.
+                    </p>
+                    <p>
+                        Reading long pages of text can be tiring. MindBridge helps you cross that gap: it reads text
+                        aloud, listens to you speak, shortens long passages, and turns your own notes into quizzes
+                        and flashcards. You learn in the way that suits you, at your own speed.
+                    </p>
+                    <p class="mb-0">
+                        Our idea is simple: <strong>everyone can learn beyond limits</strong> when the tools fit the learner.
+                    </p>
+                </div>
+
+                <div class="col-lg-6 reveal">
+                    <div class="row g-3">
+                        <div class="col-sm-6"><div class="about-card"><div class="feature-icon"><i class="fa-solid fa-eye"></i></div><h6 class="fw-bold">Dyslexia-friendly</h6><p class="text-muted small mb-0">An easy-reading mode with a clear font, wide spacing and soft colour themes.</p></div></div>
+                        <div class="col-sm-6"><div class="about-card"><div class="feature-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div><h6 class="fw-bold">AI that helps</h6><p class="text-muted small mb-0">Quizzes, summaries and speech-to-text made from your own material.</p></div></div>
+                        <div class="col-sm-6"><div class="about-card"><div class="feature-icon"><i class="fa-solid fa-gamepad"></i></div><h6 class="fw-bold">Learn by playing</h6><p class="text-muted small mb-0">Listening, pronunciation and flashcard games keep practice fun.</p></div></div>
+                        <div class="col-sm-6"><div class="about-card"><div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div><h6 class="fw-bold">See your growth</h6><p class="text-muted small mb-0">Scores, history and badges show how far you have come.</p></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center reveal">
+                <h3 class="section-title">How it works</h3>
+                <div class="section-line"></div>
+            </div>
+            <div class="row g-4 text-center">
+                <div class="col-md-4 reveal"><div class="step-circle">1</div><h6 class="fw-bold">Add your notes</h6><p class="text-muted">Write notes or paste text, and save them in your account.</p></div>
+                <div class="col-md-4 reveal"><div class="step-circle">2</div><h6 class="fw-bold">Practise</h6><p class="text-muted">Make a quiz, listen to text, speak, summarise, or play a game.</p></div>
+                <div class="col-md-4 reveal"><div class="step-circle">3</div><h6 class="fw-bold">Track progress</h6><p class="text-muted">Check your scores and earn badges as you improve.</p></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= CALL TO ACTION ================= -->
+    <section class="cta-band">
+        <div class="container reveal">
+            <h2 class="fw-bold mb-3">Ready to learn beyond limits?</h2>
+            {% if user.is_authenticated %}
+            <a href="{% url 'dashboard' %}" class="btn btn-lg btn-light rounded-pill px-5">Open my Dashboard</a>
+            {% else %}
+            <a href="{% url 'register' %}" class="btn btn-lg btn-light rounded-pill px-5">Create a free account</a>
+            {% endif %}
+        </div>
+    </section>
+
+    <footer class="home-footer">
+        © 2026 MindBridge | Learn Beyond Limits
+    </footer>
+
+    <script src="{% static 'js/home.js' %}"></script>
+
+</body>
+</html>

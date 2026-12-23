@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Speech to Text - MindBridge{% endblock %}
+
+{% block content %}
+<div class="card shadow mx-auto" style="max-width:800px;">
+
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0"><i class="fa-solid fa-microphone-lines"></i> Speech to Text</h4>
+    </div>
+
+    <div class="card-body">
+
+        <p class="text-muted">Record your voice and turn it into text with AI.</p>
+
+        <div class="mb-3" style="max-width:320px;">
+            <label for="sttLanguage" class="form-label">Language you will speak</label>
+            <select id="sttLanguage" class="form-select">
+                {% for code, name in languages %}
+                <option value="{{ code }}">{{ name }}</option>
+                {% endfor %}
+                <option value="auto">Auto-detect</option>
+            </select>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mb-3">
+            <button id="recBtn" class="btn btn-danger">Start Recording</button>
+            <button id="uploadBtn" class="btn btn-success" disabled>
+                <span id="sttSpinner" class="spinner-border spinner-border-sm d-none" aria-hidden="true"></span>
+                <span id="uploadLabel">Convert to Text</span>
+            </button>
+            <button id="resetBtn" class="btn btn-secondary">Reset</button>
+        </div>
+
+        <div id="recStatus" class="small text-muted mb-2">Press "Start Recording" and speak (up to 2 minutes).</div>
+        <audio id="preview" class="w-100 mb-3 d-none" controls></audio>
+
+        <div id="sttResult" class="d-none">
+            <h5>Your text</h5>
+            <textarea id="sttText" class="form-control mb-3" rows="5"></textarea>
+            <div class="d-flex flex-wrap gap-2">
+                <button id="sttCopy" class="btn btn-outline-secondary btn-sm">Copy</button>
+                <button id="sttToTts" class="btn btn-outline-primary btn-sm">Read aloud (Text to Speech)</button>
+                <button id="sttListening" class="btn btn-outline-primary btn-sm">Use in Listening Game</button>
+                <button id="sttPronunciation" class="btn btn-outline-primary btn-sm">Use in Pronunciation Game</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/learning_stt.js' %}"></script>
+{% endblock %}

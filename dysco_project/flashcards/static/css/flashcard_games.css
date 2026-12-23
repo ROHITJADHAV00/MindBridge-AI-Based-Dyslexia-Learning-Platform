@@ -1,0 +1,16 @@
+.game-tile { cursor: pointer; transition: transform .2s, box-shadow .2s; border: 0; border-radius: 16px; }
+.game-tile:hover { transform: translateY(-5px); box-shadow: 0 10px 22px rgba(70, 40, 140, .18); }
+.game-tile.disabled { opacity: .55; cursor: not-allowed; }
+
+.memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.memory-tile { aspect-ratio: 1 / 1; border-radius: 14px; border: 2px solid #6546c7; background: #6546c7; color: #fff;
+               font-size: 2rem; display: flex; align-items: center; justify-content: center; cursor: pointer; overflow: hidden; padding: 0; }
+.memory-tile img { width: 100%; height: 100%; object-fit: cover; }
+.memory-tile.open { background: #fff; color: #333; }
+.memory-tile.matched { border-color: #15966b; box-shadow: 0 0 0 3px rgba(21, 150, 107, .3); }
+.memory-tile:disabled { cursor: default; }
+@media (max-width: 576px) { .memory-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.game-image { width: 100%; max-height: 260px; object-fit: cover; border-radius: 14px; }
+.option-btn { text-align: left; }
+.sort-card { border-radius: 12px; }

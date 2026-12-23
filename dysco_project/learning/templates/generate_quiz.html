@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}AI Quiz Generator - MindBridge{% endblock %}
+
+{% block content %}
+<div class="card shadow mx-auto" style="max-width:720px;">
+
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Quiz Generator</h4>
+    </div>
+
+    <div class="card-body">
+
+        <p class="text-muted">
+            Create a quiz from one of your notes. The AI reads the note and writes
+            multiple-choice questions for you.
+        </p>
+
+        {% if notes %}
+
+        <form id="quizForm" novalidate>
+
+            <div class="mb-3">
+                <label for="noteSelect" class="form-label">Choose a note</label>
+                <select id="noteSelect" class="form-select" required>
+                    <option value="">-- Select a note --</option>
+                    {% for note in notes %}
+                    <option value="{{ note.id }}" {% if selected_note == note.id|stringformat:"s" %}selected{% endif %}>
+                        {{ note.title }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="quizType" class="form-label">Quiz type</label>
+                <select id="quizType" class="form-select">
+                    <option value="multiple-choice">Multiple choice</option>
+                    <option value="summary-comprehension">Comprehension (deeper thinking)</option>
+                </select>
+            </div>
+
+            <div class="mb-4">
+                <label for="questionCount" class="form-label">Number of questions (1 - 20)</label>
+                <input type="number" id="questionCount" class="form-control" min="1" max="20" value="5">
+            </div>
+
+            <button type="submit" id="generateBtn" class="btn btn-success">
+                <span id="genSpinner" class="spinner-border spinner-border-sm d-none" aria-hidden="true"></span>
+                <span id="genLabel">Generate Quiz</span>
+            </button>
+            <a href="{% url 'learning_list' %}" class="btn btn-secondary">Back</a>
+
+            <p id="genHint" class="small text-muted mt-3 d-none">
+                The AI is writing your questions. This can take up to a minute...
+            </p>
+
+        </form>
+
+        {% else %}
+
+        <div class="alert alert-info">
+            You have no notes yet. Add a note first, then come back to generate a quiz.
+            <div class="mt-2"><a href="{% url 'add_note' %}" class="btn btn-primary btn-sm">+ Add Note</a></div>
+        </div>
+
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/learning_generate_quiz.js' %}"></script>
+{% endblock %}

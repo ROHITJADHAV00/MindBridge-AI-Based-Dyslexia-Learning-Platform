@@ -1,0 +1,90 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MindBridge - Register</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+    <!-- Navbar Include -->
+    {% include 'navbar.html' %}
+
+    <div class="container mt-5">
+
+        <div class="row justify-content-center">
+
+            <div class="col-md-6">
+
+                <div class="card shadow p-4">
+
+                    <h2 class="text-center mb-4">MindBridge Registration</h2>
+
+                    {% for message in messages %}
+                        <div class="alert alert-info">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <input type="text"
+                               name="first_name"
+                               class="form-control mb-3"
+                               placeholder="First Name"
+                               required>
+
+                        <input type="text"
+                               name="last_name"
+                               class="form-control mb-3"
+                               placeholder="Last Name"
+                               required>
+
+                        <input type="text"
+                               name="username"
+                               class="form-control mb-3"
+                               placeholder="Username"
+                               required>
+
+                        <input type="email"
+                               name="email"
+                               class="form-control mb-3"
+                               placeholder="Email"
+                               required>
+
+                        <input type="password"
+                               name="password"
+                               class="form-control mb-3"
+                               placeholder="Password"
+                               required>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            Register
+                        </button>
+
+                    </form>
+
+                    <p class="text-center mt-3">
+                        Already have an account?
+                        <a href="{% url 'login' %}">Login</a>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
